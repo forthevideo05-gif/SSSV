@@ -1,0 +1,1 @@
+Put your .mp4 or .webm video files in this folder, then update the VIDEOS list in ../index.html.

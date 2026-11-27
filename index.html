@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A sexy library of videos you can watch right here~">
+  <title>SSSV</title>
+  <style>
+    :root { color-scheme: dark; --bg:#111318; --panel:#1c2029; --muted:#aab2c0; --accent:#7c9cff; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:#f5f7fb; font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+    main { width:min(960px, calc(100% - 32px)); margin:36px auto; }
+    h1 { margin:0 0 6px; font-size:clamp(1.7rem,4vw,2.4rem); }
+    .intro { color:var(--muted); margin:0 0 24px; }
+    .player-wrap { background:#000; border-radius:14px; overflow:hidden; box-shadow:0 12px 36px #0006; }
+    video { display:block; width:100%; max-height:65vh; background:#000; }
+    .now-playing { padding:14px 16px; background:var(--panel); }
+    .now-playing strong { display:block; font-size:1.05rem; }
+    .now-playing span { color:var(--muted); font-size:.9rem; }
+    h2 { font-size:1.15rem; margin:28px 0 12px; }
+    .library { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .video-link { display:block; width:100%; text-align:left; padding:16px; border:1px solid #343b49; border-radius:12px; color:inherit; background:var(--panel); cursor:pointer; font:inherit; }
+    .video-link:hover, .video-link:focus-visible { border-color:var(--accent); outline:none; }
+    .video-link[aria-current="true"] { border-color:var(--accent); background:#252d40; }
+    .video-link .name { display:block; font-weight:650; }
+    .video-link .detail { display:block; margin-top:4px; color:var(--muted); font-size:.88rem; }
+    .empty { color:var(--muted); padding:16px; border:1px dashed #485064; border-radius:12px; }
+    footer { color:var(--muted); font-size:.85rem; margin:28px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Super Secret Sexy Videos</h1>
+    <p class="intro">Choose a video below to play it here.</p>
+
+    <section aria-label="Video player">
+      <div class="player-wrap">
+        <video id="player" controls playsinline preload="metadata">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+      <div class="now-playing">
+        <strong id="current-title">Choose a video</strong>
+        <span id="current-detail">The selected video will play above.</span>
+      </div>
+    </section>
+
+    <h2>Videos</h2>
+    <div id="library" class="library" aria-label="Available videos"></div>
+
+    <footer>
+      WARNING, Contains NSFW and Fetishes(Expansion & Lactation). You can't add your own videos here.
+    </footer>
+  </main>
+
+  <script>
+    const VIDEOS = [
+      { title: "Fexa Showoff", file: "videos/Fexa Showoff.mp4", description: "Just Fexa making you happy, but you have scissors (By ShrubPerson)" },
+      { title: "Fexa Trimmed", file: "videos/Fexa Trimmed.mp4", description: "You cut it for the prize, now she made you real, REAL happy (By ShrubPerson)" },
+      { title: "Krystal's Strap", file: "videos/Krystals Strap.mp4", description: "It looks perfect on her, but maybe we can trim the strap to make it better (By ShrubPerson)" },
+      { title: "Krystal's Glare", file: "videos/Krystals Glare.mp4", description: "The cut made you glare at her, she looks pretty happy but you're happier the most (By ShrubPerson)" },
+      { title: "Ankha's Test", file: "videos/Ankhas Test.mp4", description: "Ankha is testing your behavior, she was going to do this for an hour and will not stop (By ShrubPerson)" },
+      { title: "Ankha's Accident", file: "videos/Ankhas Accident.mp4", description: "She had an accident 30 minutes in, althogh it looked intentional (By ShrubPerson)" },
+      { title: "Fazclaire Gang", file: "videos/Fazclaire Gang.mp4", description: "Just the gang performing tonight, there were alot of customers (By ShrubPerson)" },
+      { title: "Fazclaire Gang?", file: "videos/Fazclaire Gang2.mp4", description: "They malfunctioned and accidentally turned on expansion mode, but the customers grew larger like their milk juggs (By ShrubPerson)" },
+    ];
+
+    const player = document.getElementById("player");
+    const library = document.getElementById("library");
+    const currentTitle = document.getElementById("current-title");
+    const currentDetail = document.getElementById("current-detail");
+
+    function playVideo(video, button) {
+      player.pause();
+      player.src = video.file;
+      player.load();
+      currentTitle.textContent = video.title;
+      currentDetail.textContent = video.description || "Now playing";
+      document.querySelectorAll(".video-link").forEach(item => item.setAttribute("aria-current", "false"));
+      button.setAttribute("aria-current", "true");
+      player.play().catch(() => {
+        // Some browsers require a second tap before playback; the native controls remain available.
+      });
+    }
+
+    if (VIDEOS.length === 0) {
+      library.innerHTML = '<div class="empty">No videos have been added yet. Edit the VIDEOS list in index.html.</div>';
+    } else {
+      VIDEOS.forEach(video => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "video-link";
+        button.innerHTML = '<span class="name"></span><span class="detail"></span>';
+        button.querySelector(".name").textContent = video.title;
+        button.querySelector(".detail").textContent = video.description || "Tap to play";
+        button.addEventListener("click", () => playVideo(video, button));
+        library.appendChild(button);
+      });
+    }
+  </script>
+</body>
+</html>
